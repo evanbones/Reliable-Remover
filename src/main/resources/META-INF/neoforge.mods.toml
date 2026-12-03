@@ -37,7 +37,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "rrv"
 type = "optional"
-versionRange = "[8.0.0,)"
+versionRange = "[9.0.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
