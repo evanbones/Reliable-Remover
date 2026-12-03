@@ -197,7 +197,7 @@ dependencies {
     modCompileOnly("mezz.jei:jei-${property("deps.minecraft")}-forge-api:${property("deps.jei")}")
 
     // Clutter No More
-    findProperty("deps.cnm")?.let { modCompileOnly("maven.modrinth:clutter-no-more:$it") }
+    findProperty("deps.cnm")?.let { modCompileOnly("maven.modrinth:clutternomore:$it") }
 
     // JEED
     findProperty("deps.jeed")?.let { modCompileOnly("maven.modrinth:just-enough-effect-descriptions-jeed:$it") }

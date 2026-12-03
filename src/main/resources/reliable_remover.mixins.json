@@ -39,8 +39,7 @@
     "minecraft.loot.SetEnchantmentsFunctionMixin",
     "minecraft.trade.EnchantBookForEmeraldsMixin",
     "minecraft.trade.EnchantedItemForEmeraldsMixin",
-    "minecraft.trade.VillagerTradeMixin",
-    "rrv.AbstractRrvItemListOverlayMixin"
+    "minecraft.trade.VillagerTradeMixin"
   ],
   "client": [
     "client.CreativeModeInventoryScreenMixin",

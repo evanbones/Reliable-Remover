@@ -31,16 +31,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugin {
-    private static final Set<Item> EXCLUDED_ITEMS = new HashSet<>();
 
     public static void init() {
-        RuleManager.registerSyncedRulesChanged(() -> Minecraft.getInstance().execute(ReliableRemoverRrvPlugin::updateExcludedItems));
 
         ItemView.addClientReloadCallback(() -> {
             ModConfig.get();
             RuleManager.load();
 
-            updateExcludedItems();
             if (!ModConfig.get().removeItemsFromRecipeViewers) return;
 
             ItemViewRecipes.INFO_RECIPES.removeIf(recipe -> {
@@ -55,29 +52,11 @@ public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugi
             });
         });
 
+        ItemView.excludeItems(stack -> RuleManager.isRecipeViewerBlocked(stack.create()));
+
         OverlayView.registerGlobalOverlayKeybindSlotHandler(Keybinds.RRV_DELETE_KEY, (screen, slot, overlayId) -> {
             return processDeleteKey(slot.getStack(), overlayId);
         });
-    }
-
-    private static void updateExcludedItems() {
-        ItemView.getExcludedItems().removeAll(EXCLUDED_ITEMS);
-        EXCLUDED_ITEMS.clear();
-
-        if (!ModConfig.get().removeItemsFromRecipeViewers) return;
-
-        BuiltInRegistries.ITEM.forEach(item -> {
-            ItemStack stack = item.getDefaultInstance();
-            if (RuleManager.isRecipeViewerBlocked(stack)) {
-                excludeItem(item);
-            }
-        });
-    }
-
-    private static void excludeItem(Item item) {
-        if (ItemView.isExcludedItem(item)) return;
-        ItemView.excludeItem(item);
-        EXCLUDED_ITEMS.add(item);
     }
 
     public static boolean processDeleteKey(ItemStack stack, Identifier overlayId) {
@@ -101,14 +80,10 @@ public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugi
 
         mc.player.connection.sendCommand("rremover remove " + id);
 
-        excludeItem(stack.getItem());
-
         if (OverlayView.ITEM_VIEW.equals(overlayId)) {
-            ItemViewOverlay.INSTANCE.availableItems().removeIf(s -> s.getItem() == stack.getItem());
-            ItemViewOverlay.INSTANCE.updateSlots();
+            ItemViewOverlay.INSTANCE.updateDisplayedItems();
         } else if (OverlayView.BOOKMARKS.equals(overlayId) || OverlayView.CRAFTABLES.equals(overlayId)) {
-            SidePanelOverlay.INSTANCE.availableItems().removeIf(s -> s.getItem() == stack.getItem());
-            SidePanelOverlay.INSTANCE.updateSlots();
+            SidePanelOverlay.INSTANCE.updateDisplayedItems();
         }
 
         if (ModConfig.get().showRrvToast) {

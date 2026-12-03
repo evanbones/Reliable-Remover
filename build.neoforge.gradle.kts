@@ -180,7 +180,7 @@ dependencies {
     compileOnly("mezz.jei:jei-${property("deps.minecraft")}-neoforge-api:${property("deps.jei")}")
 
     // Clutter No More
-    compileOnly("maven.modrinth:clutter-no-more:${property("deps.cnm")}")
+    compileOnly("maven.modrinth:clutternomore:${property("deps.cnm")}")
 
     // JEED
     findProperty("deps.jeed")?.let { compileOnly("maven.modrinth:just-enough-effect-descriptions-jeed:$it") }
