@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.5] - 2026-12-03
+
+### Changed
+
+- Update RRV integration (@cassiancc).
+
 ## [3.9.4] - 2026-11-25
 
 ### Fixed
@@ -22,7 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed creative tabs that pad rows with empty slots (e.g. Create: Loconautics, Create: Warnautics CE) having their layout scrambled when items were removed from creative tabs.
+- Fixed creative tabs that pad rows with empty slots (e.g. Create: Loconautics, Create: Warnautics CE) having their
+  layout scrambled when items were removed from creative tabs.
 
 ## [3.9.1] - 2026-11-11
 
