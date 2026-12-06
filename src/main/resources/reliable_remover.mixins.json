@@ -11,6 +11,7 @@
     "emi.EmiStackListMixin",
     "emi.EmiTagsMixin",
     "emi.LootTableParserMixin",
+    "gallery.PaintingSelectorMenuMixin",
     "minecraft.AnvilMenuMixin",
     "minecraft.BlockStateBaseMixin",
     "minecraft.CreativeModeTabMixin",

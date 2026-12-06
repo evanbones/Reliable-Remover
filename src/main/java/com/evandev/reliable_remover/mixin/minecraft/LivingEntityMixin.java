@@ -3,6 +3,7 @@ package com.evandev.reliable_remover.mixin.minecraft;
 import com.evandev.reliable_remover.config.ModConfig;
 import com.evandev.reliable_remover.util.PlayerMessages;
 import com.evandev.reliable_remover.config.EffectRules;
+import com.evandev.reliable_remover.config.EnchantmentRules;
 import com.evandev.reliable_remover.config.RuleManager;
 import com.evandev.reliable_remover.data.Action;
 import net.minecraft.network.chat.Component;
@@ -48,6 +49,7 @@ public abstract class LivingEntityMixin {
             ItemStack stack = entity.getItemBySlot(slot);
             if (stack.isEmpty() || stack == this.reliable_remover$checkedEquipment[i]) continue;
 
+            EnchantmentRules.stripBlockedEnchantments(stack);
             ItemStack replacement = RuleManager.getReplacement(stack, Action.REMOVE_EQUIPMENT, entity.level(), entity, "equipment");
             if (replacement != null) {
                 entity.setItemSlot(slot, replacement);

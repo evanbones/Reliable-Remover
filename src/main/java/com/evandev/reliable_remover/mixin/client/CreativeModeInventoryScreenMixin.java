@@ -6,6 +6,7 @@ import com.evandev.reliable_remover.config.RuleManager;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.item.CreativeModeTab;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -13,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeModeInventoryScreenMixin {
+    @Shadow
+    private float scrollOffs;
 
     @Inject(method = "selectTab", at = @At("TAIL"))
     private void reliable_remover$filterTab(CreativeModeTab tab, CallbackInfo ci) {
@@ -21,7 +24,7 @@ public abstract class CreativeModeInventoryScreenMixin {
         }
     }
 
-    @Inject(method = "refreshSearchResults", at = @At("TAIL"))
+    @Inject(method = "refreshSearchResults", at = @At("RETURN"))
     private void reliable_remover$filterSearch(CallbackInfo ci) {
         this.reliable_remover$filterDisplayedItems();
     }
@@ -30,7 +33,11 @@ public abstract class CreativeModeInventoryScreenMixin {
     private void reliable_remover$filterDisplayedItems() {
         if (!ModConfig.get().removeItemsFromCreativeTabs) return;
 
-        ((CreativeModeInventoryScreen) (Object) this).getMenu().items.removeIf(RuleManager::isCreativeBlocked);
+        CreativeModeInventoryScreen.ItemPickerMenu menu = ((CreativeModeInventoryScreen) (Object) this).getMenu();
+        if (menu.items.removeIf(RuleManager::isCreativeBlocked)) {
+            this.scrollOffs = 0.0F;
+            menu.scrollTo(0.0F);
+        }
     }
 }
 *///?}
