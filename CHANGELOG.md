@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.10.0] - 2026-12-06
+
+### Added
+
+- Abnormals' Gallery integration.
+    - Removed paintings no longer show up in the painting selector.
+
+### Fixed
+
+- Removed items now disappear from creative tabs and creative search on 1.19.2.
+- Removed enchantments are now properly stripped from mob equipment.
+
 ## [3.9.5] - 2026-12-03
 
 ### Changed
