@@ -59,6 +59,8 @@ public class RuleManager {
     private static volatile Set<String> CNM_CASCADE_REMOVED = ConcurrentHashMap.newKeySet();
     private static final AtomicInteger RULES_GENERATION = new AtomicInteger();
     private static final Map<Item, Boolean> RECIPE_VIEWER_BLOCKED = new ConcurrentHashMap<>();
+    private static final Map<String, Boolean> ENCHANTMENT_BLOCKED = new ConcurrentHashMap<>();
+    private static volatile int enchantmentGeneration = -1;
     private static volatile int recipeViewerGeneration = -1;
     private static volatile Runnable CNM_CASCADE_RECOMPUTE_HOOK = null;
     private static final List<Runnable> SYNCED_RULES_CHANGED_HOOKS = new CopyOnWriteArrayList<>();
@@ -446,7 +448,19 @@ public class RuleManager {
     //?}
 
     public static boolean isEnchantmentBlocked(Holder<Enchantment> enchantment) {
-        return isEnchantmentBlocked(null, enchantment);
+        if (enchantment == null) return false;
+        String id = enchantment.unwrapKey().map(key -> key.identifier().toString()).orElse(null);
+        if (id == null) return isEnchantmentBlocked(null, enchantment);
+        int generation = RULES_GENERATION.get();
+        if (enchantmentGeneration != generation) {
+            ENCHANTMENT_BLOCKED.clear();
+            enchantmentGeneration = generation;
+        }
+        Boolean cached = ENCHANTMENT_BLOCKED.get(id);
+        if (cached != null) return cached;
+        boolean blocked = checkRules(null, id, Action.REMOVE_ENCHANTMENT, null, null, enchantment, "enchantment");
+        if (RULES_GENERATION.get() == generation) ENCHANTMENT_BLOCKED.put(id, blocked);
+        return blocked;
     }
 
     public static boolean isEnchantmentBlocked(ItemStack stack, Holder<Enchantment> enchantment) {
