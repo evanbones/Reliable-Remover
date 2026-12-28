@@ -71,6 +71,7 @@
   "config.reliable_remover.option.remove_mob_equipment.tooltip": "Automatically removes restricted items from the hands or armor slots of mobs, and from item frames.",
 
   "toast.reliable_remover.permission_denied": "Reliable Remover: You need OP to delete items.",
+  "toast.reliable_remover.dev_mode": "Reliable Remover: Enable dev mode for %s in the Reliable Remover config to delete items.",
   "toast.reliable_remover.server_missing": "Reliable Remover: The server doesn't have Reliable Remover installed.",
   "toast.reliable_remover.undo": "[UNDO]",
   "toast.reliable_remover.deleted": "Reliable Remover: Removed item %s",

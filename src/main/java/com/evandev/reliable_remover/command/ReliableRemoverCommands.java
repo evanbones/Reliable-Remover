@@ -21,7 +21,9 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-//? if >=26.1 {
+//? if >=26.4 {
+/*import net.minecraft.commands.CommandPermissionLevels;
+*///?} else if >=26.1 {
 import net.minecraft.server.permissions.Permissions;
 //?}
 import net.minecraft.world.entity.player.Inventory;
@@ -44,7 +46,9 @@ public class ReliableRemoverCommands {
                 .then(Commands.literal("inventory")
                         .executes(ReliableRemoverCommands::dumpInventory))
                 .then(Commands.literal("remove")
-                        //? if >=26.1 {
+                        //? if >=26.4 {
+                        /*.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        *///?} else if >=26.1 {
                         .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                         //?} else {
                         /*.requires(s -> s.hasPermission(2))
@@ -52,7 +56,9 @@ public class ReliableRemoverCommands {
                         .then(Commands.argument("id", IdentifierArgument.id())
                                 .executes(ReliableRemoverCommands::executeRemove)))
                 .then(Commands.literal("undo")
-                        //? if >=26.1 {
+                        //? if >=26.4 {
+                        /*.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        *///?} else if >=26.1 {
                         .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                         //?} else {
                         /*.requires(s -> s.hasPermission(2))
@@ -60,7 +66,9 @@ public class ReliableRemoverCommands {
                         .then(Commands.argument("id", IdentifierArgument.id())
                                 .executes(ReliableRemoverCommands::executeUndo)))
                 .then(Commands.literal("folder")
-                        //? if >=26.1 {
+                        //? if >=26.4 {
+                        /*.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                        *///?} else if >=26.1 {
                         .requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER) && isSingleplayerHost(s))
                         //?} else {
                         /*.requires(s -> s.hasPermission(2) && isSingleplayerHost(s))
@@ -152,6 +160,11 @@ public class ReliableRemoverCommands {
     }
 
     private static int executeFolder(CommandContext<CommandSourceStack> context) {
+        if (!isSingleplayerHost(context.getSource())) {
+            context.getSource().sendFailure(Component.literal("The config folder can only be opened in singleplayer."));
+            return 0;
+        }
+
         try {
             Path folder = Services.PLATFORM.getConfigDirectory().resolve("reliable_remover");
             Files.createDirectories(folder);

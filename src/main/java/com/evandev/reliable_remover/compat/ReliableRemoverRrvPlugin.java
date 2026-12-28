@@ -60,7 +60,8 @@ public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugi
     }
 
     public static boolean processDeleteKey(ItemStack stack, Identifier overlayId) {
-        if (!ModConfig.get().enableRrvRemoval || stack.isEmpty()) return false;
+        if (stack.isEmpty()) return false;
+        if (!ModConfig.get().enableRrvRemoval && isSearchFocused()) return false;
 
         String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if (RuleManager.getBlacklistedItems().contains(id)) return false;
@@ -70,6 +71,11 @@ public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugi
 
         if (!mc.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER)) {
             PlayerMessages.actionBar(mc.player, Component.translatable("toast.reliable_remover.permission_denied"));
+            return true;
+        }
+
+        if (!ModConfig.get().enableRrvRemoval) {
+            mc.player.sendSystemMessage(Component.translatable("toast.reliable_remover.dev_mode", "RRV"));
             return true;
         }
 
@@ -105,8 +111,6 @@ public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugi
     }
 
     public static boolean tryDeleteHoveredRrvItem() {
-        if (!ModConfig.get().enableRrvRemoval) return false;
-
         try {
             if (ItemViewOverlay.INSTANCE.isEnabled()) {
                 for (ItemSlot slot : ItemViewOverlay.INSTANCE.itemSlots()) {
@@ -127,6 +131,11 @@ public class ReliableRemoverRrvPlugin implements ReliableRecipeViewerClientPlugi
         }
 
         return false;
+    }
+
+    private static boolean isSearchFocused() {
+        var searchbar = ItemViewOverlay.INSTANCE.getSearchbar();
+        return searchbar != null && searchbar.isFocused();
     }
 
     @Override

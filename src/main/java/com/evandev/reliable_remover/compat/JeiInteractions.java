@@ -22,8 +22,6 @@ import net.minecraft.server.permissions.Permissions;
 public class JeiInteractions {
 
     public static boolean tryDeleteHovered() {
-        if (!ModConfig.get().enableJeiRemoval) return false;
-
         IJeiRuntime runtime = ReliableRemoverJeiPlugin.getRuntime();
         if (runtime == null || runtime.getIngredientListOverlay().hasKeyboardFocus()) return false;
         if (Minecraft.getInstance().mouseHandler.isMouseGrabbed()) return false;
@@ -47,6 +45,11 @@ public class JeiInteractions {
         *///?}
         if (!hasPermission) {
             PlayerMessages.actionBar(mc.player, Component.translatable("toast.reliable_remover.permission_denied"));
+            return true;
+        }
+
+        if (!ModConfig.get().enableJeiRemoval) {
+            mc.player.sendSystemMessage(Component.translatable("toast.reliable_remover.dev_mode", "JEI"));
             return true;
         }
 

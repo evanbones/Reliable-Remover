@@ -36,8 +36,14 @@ import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
-//? if >=1.21 {
+//? if >=26.4 {
+/*import net.minecraft.commands.ParseContext;
+import net.minecraft.commands.arguments.ValidationWrapper;
+import net.minecraft.server.permissions.PermissionSet;
+*///?} else if >=1.21 {
 import net.minecraft.commands.CommandBuildContext;
+//?}
+//? if >=1.21 {
 import net.minecraft.commands.arguments.item.ItemPredicateArgument;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -146,6 +152,10 @@ public class RemovalRule {
                     //? if >=1.21 {
                     HolderLookup.Provider registries = RuleManager.getRegistries();
                     if (registries == null) return null;
+                    //?}
+                    //? if >=26.4 {
+                    /*ParseContext buildContext = new ParseContext.Simple(PermissionSet.ALL_PERMISSIONS, registries, FeatureFlags.REGISTRY.allFlags(), ValidationWrapper.Provider.IMMEDIATE);
+                    *///?} else if >=1.21 {
                     CommandBuildContext buildContext = CommandBuildContext.simple(registries, FeatureFlags.REGISTRY.allFlags());
                     //?}
                     List<Predicate<ItemStack>> list = new ArrayList<>();
@@ -165,7 +175,11 @@ public class RemovalRule {
     }
 
     //? if >=1.21 {
+    //? if >=26.4 {
+    /*private Predicate<ItemStack> compileNbtMatcher(String entry, ParseContext buildContext) {
+    *///?} else {
     private Predicate<ItemStack> compileNbtMatcher(String entry, CommandBuildContext buildContext) {
+    //?}
         String trimmed = entry.trim();
         if (isSlashRegex(trimmed)) return componentRegexMatcher(entry, compileQuietly(trimmed));
 
@@ -177,7 +191,11 @@ public class RemovalRule {
         String predicate = trimmed.startsWith("[") ? "*" + trimmed : trimmed;
         try {
             StringReader reader = new StringReader(predicate);
+            //? if >=26.4 {
+            /*ItemPredicateArgument.Result result = ItemPredicateArgument.INSTANCE.parse(reader, buildContext);
+            *///?} else {
             ItemPredicateArgument.Result result = new ItemPredicateArgument(buildContext).parse(reader);
+            //?}
             if (!reader.canRead()) return result;
         } catch (CommandSyntaxException ignored) {
         }

@@ -1,3 +1,7 @@
-### Fixed
+### Added
 
-- Rerolling removed enchantments on loot no longer re-checks rules.
+- Added support for Minecraft 26.4.1.
+
+### Changed
+
+- Pressing Delete on an item in EMI, JEI or RRV with dev mode off now shows a message saying to enable it.

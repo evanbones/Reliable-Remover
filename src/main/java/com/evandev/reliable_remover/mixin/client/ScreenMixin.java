@@ -13,7 +13,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 @Mixin(Screen.class)
 public class ScreenMixin {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
+    //? if >=26.4 {
+    /*private void reliable_remover$renderToast(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    *///?} else {
     private void reliable_remover$renderToast(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    //?}
         SharedToastOverlay.extract(graphics);
     }
 }

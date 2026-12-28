@@ -26,10 +26,11 @@ public class EmiScreenManagerMixin {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private static void reliable_remover$onKeyPressed(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-        if (!ModConfig.get().enableEmiRemoval) return;
-
         if (Keybinds.EMI_DELETE_KEY.matches(keyCode, scanCode)) {
             EmiStackInteraction hovered = EmiApi.getHoveredStack(true);
+            boolean devMode = ModConfig.get().enableEmiRemoval;
+            if (!devMode && (EmiScreenManager.search.isFocused() || !(hovered instanceof EmiScreenManager.SidebarEmiStackInteraction))) return;
+
             if (hovered != null && !hovered.isEmpty()) {
                 EmiIngredient ingredient = hovered.getStack();
                 if (ingredient != null && !ingredient.getEmiStacks().isEmpty()) {
@@ -40,6 +41,8 @@ public class EmiScreenManagerMixin {
                         if (mc.player != null) {
                             if (!mc.player.hasPermissions(2)) {
                                 PlayerMessages.actionBar(mc.player, Component.translatable("toast.reliable_remover.permission_denied"));
+                            } else if (!devMode) {
+                                mc.player.sendSystemMessage(Component.translatable("toast.reliable_remover.dev_mode", "EMI"));
                             } else if (!ServerCommands.canRemoveItems()) {
                                 PlayerMessages.actionBar(mc.player, Component.translatable("toast.reliable_remover.server_missing"));
                             } else {
